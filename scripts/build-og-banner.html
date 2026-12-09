@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>TechNama — OG Banner Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1a1a;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      padding: 30px;
+      color: #e5e5e5;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p  { font-size: 13px; color: #999; margin-bottom: 20px; }
+    #stage {
+      display: inline-block;
+      border: 1px solid #333;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      margin-bottom: 20px;
+    }
+    canvas { display: block; }
+    button {
+      background: #22C7EE;
+      color: #0B1229;
+      border: none;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: 999px;
+      cursor: pointer;
+      margin: 0 6px;
+    }
+    button:hover { opacity: 0.85; }
+    #hint { font-size: 12px; color: #666; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>بنر OG — ۱۲۰۰ × ۶۳۰ پیکسل</h1>
+  <p>برای ذخیره، فونت را صبر کنید تا کامل لود شود، بعد روی «دانلود PNG» کلیک کنید.</p>
+
+  <div id="stage"><canvas id="c" width="1200" height="630"></canvas></div>
+
+  <div>
+    <button id="download">دانلود PNG</button>
+    <button id="redraw">رندر مجدد</button>
+  </div>
+
+  <p id="hint">فایل را به‌عنوان <code>public/og/technama-banner.png</code> ذخیره کنید.</p>
+
+<script>
+const INK        = '#0B1229';
+const PANEL      = '#111A36';
+const CYAN       = '#22C7EE';
+const AMBER      = '#FBBF24';
+const TEXT       = '#F5F7FB';
+const MUTED      = '#B8C0D4';
+const W = 1200, H = 630;
+
+async function draw() {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  try {
+    await document.fonts.ready;
+    await Promise.allSettled([
+      document.fonts.load('900 76px Vazirmatn', 'نوکیا از کاغذ تا شبکه'),
+      document.fonts.load('800 38px Vazirmatn', 'تک‌نما'),
+      document.fonts.load('600 28px Vazirmatn', 'داستان‌هایی از دنیای تکنولوژی و علم'),
+      document.fonts.load('400 24px Vazirmatn', 'کوتاه، دقیق، دیدنی'),
+    ]);
+  } catch (e) { /* fallback handled by browser */ }
+
+  // پس‌زمینه ناوی تیره
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, H);
+
+  // گرید نقطه‌ای
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let x = 40; x < W; x += 40) {
+    for (let y = 40; y < H; y += 40) {
+      ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // هاله فیروزه‌ای بالا راست
+  const glow = ctx.createRadialGradient(W*0.78, H*0.28, 0, W*0.78, H*0.28, 560);
+  glow.addColorStop(0, CYAN + '55');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  // هاله کمرنگ amber پایین چپ
+  const glow2 = ctx.createRadialGradient(W*0.15, H*0.85, 0, W*0.15, H*0.85, 420);
+  glow2.addColorStop(0, AMBER + '22');
+  glow2.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+  // خط amber امضا
+  ctx.fillStyle = AMBER;
+  ctx.fillRect(W - 90, 100, 48, 5);
+
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+
+  // kicker
+  ctx.fillStyle = CYAN;
+  ctx.font = '600 28px Vazirmatn';
+  ctx.fillText('روایت تعاملی تاریخ', W - 90, 155);
+
+  // عنوان اصلی — دو خط
+  ctx.fillStyle = TEXT;
+  ctx.font = '900 76px Vazirmatn';
+  ctx.fillText('نوکیا:', W - 90, 250);
+  ctx.fillText('از کاغذ تا شبکه', W - 90, 338);
+
+  // زیرعنوان
+  ctx.fillStyle = MUTED;
+  ctx.font = '400 26px Vazirmatn';
+  ctx.fillText('۱۶۰ سال، یک شرکت، سه بار تغییر کسب‌وکار اصلی', W - 90, 395);
+
+  // لوگو tech-nama پایین راست
+  drawPlayIcon(ctx, W - 90, H - 85, CYAN);
+  ctx.fillStyle = TEXT;
+  ctx.font = '800 38px Vazirmatn';
+  ctx.fillText('تک‌نما', W - 140, H - 72);
+
+  ctx.fillStyle = MUTED;
+  ctx.font = '400 20px Vazirmatn';
+  ctx.fillText('داستان‌هایی از دنیای تکنولوژی و علم؛ کوتاه، دقیق، دیدنی', W - 90, H - 40);
+
+  // handle پایین چپ
+  ctx.direction = 'ltr';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = CYAN;
+  ctx.font = '700 24px Vazirmatn';
+  ctx.fillText('@TechNamaFA', 90, H - 72);
+  ctx.fillStyle = MUTED;
+  ctx.font = '400 18px Vazirmatn';
+  ctx.fillText('youtube.com', 90, H - 40);
+}
+
+function drawPlayIcon(ctx, cx, cy, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(cx - 7, cy - 11);
+  ctx.lineTo(cx + 12, cy);
+  ctx.lineTo(cx - 7, cy + 11);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+document.getElementById('download').addEventListener('click', () => {
+  const canvas = document.getElementById('c');
+  const link = document.createElement('a');
+  link.download = 'technama-banner.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+document.getElementById('redraw').addEventListener('click', draw);
+
+draw();
+</script>
+</body>
+</html>

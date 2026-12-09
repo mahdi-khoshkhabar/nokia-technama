@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 72"
+     width="240" height="72"
+     role="img"
+     aria-label="تک‌نما — TechNama"
+     data-reconstructed="true"
+     data-reconstruction-note="Based on brand description from stage 1; replace with official vector when available">
+  <defs>
+    <linearGradient id="tn-play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22C7EE" />
+      <stop offset="1" stop-color="#1AA8CC" />
+    </linearGradient>
+  </defs>
+
+  <!-- آیکن Play -->
+  <g transform="translate(36, 36)">
+    <circle cx="0" cy="0" r="28" fill="url(#tn-play)" />
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0.9" />
+    <path d="M -8,-12 L 14,0 L -8,12 Z" fill="#0B1229" />
+  </g>
+
+  <!-- Wordmark فارسی «تک‌نما» -->
+  <!--
+    چون فونت Vazirmatn در SVG به‌عنوان reference به سیستم فونت نیاز دارد،
+    از <text> با font-family استفاده می‌کنیم.
+    در صفحه‌ای که این SVG استفاده می‌شود، فونت Vazirmatn از قبل لود شده است.
+  -->
+  <text x="78" y="46"
+        font-family="Vazirmatn, Tahoma, sans-serif"
+        font-weight="900"
+        font-size="34"
+        fill="#F5F7FB"
+        direction="rtl"
+        text-anchor="start">تک‌نما</text>
+
+  <!-- خط amber امضا زیر wordmark -->
+  <rect x="78" y="54" width="32" height="3" rx="1.5" fill="#FBBF24" />
+</svg>

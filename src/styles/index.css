@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* فونت‌های self-hosted */
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+@theme {
+  /* TechNama brand */
+  --color-tn-ink: #070D1F;
+  --color-tn-navy: #0B1229;
+  --color-tn-panel: #111A36;
+  --color-tn-line: #1E2A4D;
+  --color-tn-cyan: #22C7EE;
+  --color-tn-blue: #2563EB;
+  --color-tn-amber: #FBBF24;
+  --color-tn-text: #F5F7FB;
+  --color-tn-muted: #9AA4BC;
+  --color-tn-muted-strong: #B8C0D4;
+
+  /* Story */
+  --color-nokia-blue: #124191;
+
+  /* Confidence */
+  --color-conf-high: #34D399;
+  --color-conf-medium: #22C7EE;
+  --color-conf-low: #FBBF24;
+  --color-conf-unverified: #9AA4BC;
+
+  /* Type */
+  --font-fa: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-latin: "Space Grotesk", "Vazirmatn Variable", sans-serif;
+
+  /* Radius & shadow */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-glow: 0 20px 60px -20px rgb(34 199 238 / 0.25);
+
+  /* Motion easing */
+  --ease-tn-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-tn-inout: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+:root {
+  /* پالت دوره فعال — با JS در EraProvider عوض می‌شود */
+  --era-base: var(--color-tn-navy);
+  --era-accent: var(--color-tn-cyan);
+  --dur-micro: 150ms;
+  --dur-ui: 300ms;
+  --dur-reveal: 700ms;
+}
+
+html {
+  direction: rtl;
+  font-family: var(--font-fa);
+  background: var(--era-base);
+  color: var(--color-tn-text);
+  transition: background-color 900ms var(--ease-tn-inout);
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.9;
+  margin: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* اعداد و نام‌های لاتین داخل متن فارسی */
+.latin {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ابزار کمکی: خط زرد عنوان فصل */
+.chapter-rule {
+  height: 4px;
+  width: 48px;
+  background: var(--color-tn-amber);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes snakeBlink { to { opacity: 0.25; } }
+
+/* روی بخش‌های پایین هر صفحه، نه روی بخش اول */
+.defer-render {
+  content-visibility: auto;
+  /* ارتفاع تخمینی تا نوار اسکرول نپرد */
+  contain-intrinsic-size: auto 600px;
+}
+
+/* صحنه‌های سنگین: لایه‌بندی مستقل تا ری‌پینت به بقیه صفحه سرایت نکند */
+.scene-layer {
+  contain: layout paint;
+}
+
+[data-node]:focus-visible .focus-ring,
+[data-node]:hover .focus-ring { opacity: 1; }
+
+/* کلاس sr-only که Tailwind دارد ولی برای اطمینان */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+:where(a, button, select, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-tn-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

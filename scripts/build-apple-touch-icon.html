@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apple Touch Icon 180×180</title>
+  <style>
+    body { background: #1a1a1a; padding: 30px; text-align: center; font-family: sans-serif; color: #ccc; }
+    canvas { border: 1px solid #333; display: block; margin: 20px auto; }
+    button { background: #22C7EE; color: #0B1229; border: none; padding: 12px 24px; font-weight: bold; border-radius: 999px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Apple Touch Icon — 180×180</h2>
+  <canvas id="c" width="180" height="180"></canvas>
+  <button id="dl">Download PNG</button>
+
+<script>
+const ctx = document.getElementById('c').getContext('2d');
+
+// پس‌زمینه
+ctx.fillStyle = '#0B1229';
+const r = 32; // گوشه‌های گرد
+ctx.beginPath();
+ctx.moveTo(r, 0); ctx.lineTo(180 - r, 0); ctx.arcTo(180, 0, 180, r, r);
+ctx.lineTo(180, 180 - r); ctx.arcTo(180, 180, 180 - r, 180, r);
+ctx.lineTo(r, 180); ctx.arcTo(0, 180, 0, 180 - r, r);
+ctx.lineTo(0, r); ctx.arcTo(0, 0, r, 0, r);
+ctx.fill();
+
+// دایره فیروزه‌ای
+const grad = ctx.createLinearGradient(0, 0, 180, 180);
+grad.addColorStop(0, '#22C7EE');
+grad.addColorStop(1, '#1AA8CC');
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.arc(90, 90, 60, 0, Math.PI*2);
+ctx.fill();
+
+// حلقه amber
+ctx.strokeStyle = '#FBBF24';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(90, 90, 60, 0, Math.PI*2);
+ctx.stroke();
+
+// مثلث Play
+ctx.fillStyle = '#0B1229';
+ctx.beginPath();
+ctx.moveTo(72, 62);
+ctx.lineTo(120, 90);
+ctx.lineTo(72, 118);
+ctx.closePath();
+ctx.fill();
+
+document.getElementById('dl').onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'apple-touch-icon.png';
+  link.href = document.getElementById('c').toDataURL('image/png');
+  link.click();
+};
+</script>
+</body>
+</html>
