@@ -1,0 +1,1 @@
+import{O as e}from"./index-7J7o2r8W.js";var t=e();function n({label:e,active:n,onClick:r}){return(0,t.jsx)(`button`,{type:`button`,onClick:r,className:`rounded-pill border px-4 py-1.5 text-sm transition `+(n?`border-tn-cyan text-tn-cyan`:`border-tn-line text-tn-muted hover:text-tn-text`),children:e})}export{n as t};
