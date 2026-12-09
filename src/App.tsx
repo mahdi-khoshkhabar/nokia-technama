@@ -4,6 +4,7 @@ import { routerBasename } from '@/lib/asset';
 import { MotionProvider } from '@/providers/MotionProvider';
 import { EraProvider } from '@/providers/EraProvider';
 import { Layout } from '@/components/shell/Layout';
+import { ScrollToTop } from '@/components/shell/ScrollToTop';
 import { PageSkeleton } from '@/components/shell/PageSkeleton';
 import Home from '@/pages/Home';
 import Chapter from '@/pages/Chapter';
@@ -25,6 +26,7 @@ export default function App() {
     <MotionProvider>
       <EraProvider>
         <BrowserRouter basename={routerBasename}>
+          <ScrollToTop />
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />

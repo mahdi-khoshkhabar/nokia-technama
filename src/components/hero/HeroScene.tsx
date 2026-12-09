@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import { useMotion } from '@/providers/MotionProvider';
 import { Button } from '@/components/ui/Button';
+import { assetUrl } from '@/lib/asset';
+import type { LicensedImage } from '@/data/types';
 
 const STAGES = [
   { id: 'paper',   year: '۱۸۶۵', label: 'کاغذ',    desc: 'یک کارخانه کنار رودخانه‌ی Nokia' },
@@ -13,11 +15,86 @@ const STAGES = [
 
 type StageId = (typeof STAGES)[number]['id'];
 
+type HeroPhoto = LicensedImage & { objectPosition: string };
+
+/**
+ * عکس واقعی هر مرحله — فقط از Wikimedia Commons با مجوز آزادِ راستی‌آزمایی‌شده
+ * روی صفحه‌ی فایل (جزئیات کامل در PHOTOS-LOG.md، بخش «Hero photos»).
+ */
+const HERO_PHOTOS: Record<StageId, HeroPhoto> = {
+  paper: {
+    src: '/images/hero/hero-paper.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Nokianvirta_1.jpg',
+    author: 'kallerna',
+    license: 'CC-BY-SA-4.0',
+    alt: 'کارخانه‌ی تاریخی نوکیا در جزیره‌ی ته‌داساری، کنار رودخانه‌ی نوکیان‌ویرتا در شهر نوکیا، فنلاند',
+    verifiedAt: '2026-12-09',
+    width: 1280,
+    height: 853,
+    objectPosition: 'center',
+  },
+  rubber: {
+    src: '/images/hero/hero-rubber.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Kumihansikkaiden_valmistusta_Suomen_Gummitehdas_Oy_n_Nokian_tehtaalla_1933_(HK19620312-139).tif',
+    author: 'Aarne Pietinen',
+    license: 'CC-BY-4.0',
+    alt: 'دستگاه ساخت دستکش لاستیکی در کارخانه‌ی نوکیای صنایع لاستیک فنلاند، سال ۱۹۳۳',
+    verifiedAt: '2026-12-09',
+    width: 1280,
+    height: 1921,
+    objectPosition: '50% 30%',
+  },
+  cable: {
+    src: '/images/hero/hero-cable.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Suomen_Kaapelitehdas_Oy_(Finska_Kabelfabriken_Ab)_1921_(HK8304-20.8).tif',
+    author: 'Artur Faltin',
+    license: 'CC-BY-4.0',
+    alt: 'ساختمان کارخانه‌ی کابل فنلاند در هلسینکی، سال ۱۹۲۱',
+    verifiedAt: '2026-12-09',
+    width: 1280,
+    height: 913,
+    objectPosition: 'center',
+  },
+  signal: {
+    src: '/images/hero/hero-signal.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Nokia_DE21_GSM_base_station_Elisa_Telephone_Museum.jpg',
+    author: 'Antti Leppänen',
+    license: 'CC-BY-4.0',
+    alt: 'ایستگاه پایه‌ی GSM نوکیا مدل DE21 شبکه‌ی رادیولینیا در موزه‌ی تلفن الیسا؛ از نخستین تجهیزات شبکه‌ی GSM جهان',
+    verifiedAt: '2026-12-09',
+    width: 1280,
+    height: 1929,
+    objectPosition: '50% 32%',
+  },
+  phone: {
+    src: '/images/hero/hero-phone.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Nokia-3310.png',
+    author: 'Foxbeefly',
+    license: 'CC-BY-SA-4.0',
+    alt: 'نوکیا ۳۳۱۰ آبی، گوشی کلاسیک پرفروش نوکیا',
+    verifiedAt: '2026-12-09',
+    width: 800,
+    height: 533,
+    objectPosition: 'center',
+  },
+  network: {
+    src: '/images/hero/hero-network.jpg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:2019-07-21_-_Vodafone_5G_Standort_Hattstedt_-_5G_Sektor.jpg',
+    author: 'Fabian Horst',
+    license: 'CC-BY-SA-4.0',
+    alt: 'آنتن‌ها و تجهیزات ایستگاه پایه‌ی 5G روی دکل مخابراتی',
+    verifiedAt: '2026-12-09',
+    width: 1280,
+    height: 960,
+    objectPosition: '50% 40%',
+  },
+};
+
 /**
  * آیکن‌های مینیمال هر مرحله — فقط خط (stroke) با هندسه‌ی ساده،
  * بدون fill و بدون ساب‌پث‌های تو در تو؛ جایگزین شکل‌های morph قبلی.
  */
-function StageIcon({ id }: { id: StageId }) {
+function StageIcon({ id, badge = false }: { id: StageId; badge?: boolean }) {
   const common = {
     fill: 'none',
     stroke: 'var(--era-accent)',
@@ -30,8 +107,12 @@ function StageIcon({ id }: { id: StageId }) {
     <svg
       viewBox="0 0 120 120"
       aria-hidden
-      className="w-48 md:w-64 drop-shadow-[0_0_40px_var(--era-accent)]"
-      style={{ filter: 'drop-shadow(0 0 32px var(--era-accent))' }}
+      className={
+        badge
+          ? 'h-full w-full'
+          : 'w-48 md:w-64 drop-shadow-[0_0_40px_var(--era-accent)]'
+      }
+      style={badge ? undefined : { filter: 'drop-shadow(0 0 32px var(--era-accent))' }}
     >
       {id === 'paper' && (
         <g {...common}>
@@ -86,9 +167,44 @@ function StageIcon({ id }: { id: StageId }) {
 }
 
 function StageBlock({ stage }: { stage: (typeof STAGES)[number] }) {
+  const photo = HERO_PHOTOS[stage.id];
   return (
     <div className="flex flex-col items-center">
-      <StageIcon id={stage.id} />
+      {photo ? (
+        <figure className="relative mb-7">
+          <img
+            src={assetUrl(photo.src)}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            decoding="async"
+            className="h-52 w-80 max-w-[86vw] rounded-[1.75rem] border border-tn-line object-cover md:h-64 md:w-[26rem]"
+            style={{ objectPosition: photo.objectPosition }}
+          />
+          {/* سایه‌ی ملایم پایین قاب تا اعتبار عکس خوانا بماند */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-[1.75rem] bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+          {/* آیکن مرحله، نشانِ گوشه‌ی عکس */}
+          <div className="absolute -bottom-5 start-4 flex h-16 w-16 items-center justify-center rounded-full border border-tn-line bg-tn-ink/90 p-3.5 shadow-lg backdrop-blur md:h-[4.5rem] md:w-[4.5rem]">
+            <StageIcon id={stage.id} badge />
+          </div>
+          {/* اعتبار عکس: پدیدآورنده — مجوز */}
+          <figcaption className="absolute bottom-2.5 end-4 text-[10px] leading-none text-white/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
+            <a
+              href={photo.sourcePage}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={-1}
+              className="hover:text-white hover:underline"
+            >
+              {photo.author}
+            </a>
+            {' — '}
+            <span className="latin">{photo.license}</span>
+          </figcaption>
+        </figure>
+      ) : (
+        <StageIcon id={stage.id} />
+      )}
       <div>
         <div
           className="latin hero-year text-7xl font-black opacity-20 leading-none"
