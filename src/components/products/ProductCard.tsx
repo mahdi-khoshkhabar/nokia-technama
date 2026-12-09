@@ -5,6 +5,7 @@ import { ConfidenceBadge } from '@/components/ui/ConfidenceBadge';
 import { useTilt } from '@/hooks/useTilt';
 import { eraById } from '@/data/eras';
 import { toFa } from '@/utils/digits';
+import { assetUrl } from '@/lib/asset';
 
 export function ProductCard({ product }: { product: Product }) {
   const tilt = useTilt<HTMLDivElement>(10);
@@ -18,11 +19,28 @@ export function ProductCard({ product }: { product: Product }) {
                    bg-tn-panel p-5 text-center transition
                    hover:border-tn-cyan/40 hover:shadow-[var(--shadow-glow)]"
       >
-        <PhoneSilhouette
-          type={product.silhouette}
-          color={accent}
-          className="h-32 opacity-85 transition group-hover:opacity-100"
-        />
+        {product.image ? (
+          <figure className="w-full">
+            <img
+              src={assetUrl(product.image.src)}
+              alt={product.image.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-44 w-full rounded-card object-cover"
+            />
+            <figcaption className="mt-1 text-[10px] text-tn-muted">
+              {product.image.author}
+              {' — '}
+              <span className="latin">{product.image.license}</span>
+            </figcaption>
+          </figure>
+        ) : (
+          <PhoneSilhouette
+            type={product.silhouette}
+            color={accent}
+            className="h-32 opacity-85 transition group-hover:opacity-100"
+          />
+        )}
 
         <div className="latin mt-4 text-sm" style={{ color: accent }}>
           {toFa(product.year)}

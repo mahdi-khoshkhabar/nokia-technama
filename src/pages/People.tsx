@@ -5,6 +5,7 @@ import { eras, eraById } from '@/data/eras';
 import { ConfidenceBadge } from '@/components/ui/ConfidenceBadge';
 import { useReveal } from '@/hooks/useReveal';
 import { toFa } from '@/utils/digits';
+import { assetUrl } from '@/lib/asset';
 
 const T0 = 1865;
 const T1 = 2026;
@@ -69,12 +70,23 @@ export default function People() {
             <Link key={p.id} to={`/people/${p.id}`} data-reveal className="block">
               <div className="group rounded-card border border-tn-line bg-tn-panel p-4
                               transition hover:border-tn-cyan/40">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-bold">
-                    {p.nameFa}
-                    <span className="latin mr-2 text-sm text-tn-muted">{p.name}</span>
-                  </h3>
-                  <span className="text-xs text-tn-muted">{p.roleFa}</span>
+                <div className="flex items-center gap-3">
+                  {p.portrait && (
+                    <img
+                      src={assetUrl(p.portrait.src)}
+                      alt={p.portrait.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-12 w-12 shrink-0 rounded-full border border-tn-line object-cover"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-bold">
+                      {p.nameFa}
+                      <span className="latin mr-2 text-sm text-tn-muted">{p.name}</span>
+                    </h3>
+                    <span className="text-xs text-tn-muted">{p.roleFa}</span>
+                  </div>
                 </div>
 
                 {/* نوار زمانی */}
@@ -94,6 +106,13 @@ export default function People() {
 
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <ConfidenceBadge level={p.confidence} />
+                  {p.portrait && (
+                    <span className="text-[10px] text-tn-muted">
+                      عکس: {p.portrait.author}
+                      {' — '}
+                      <span className="latin">{p.portrait.license}</span>
+                    </span>
+                  )}
                   {!hasTenure && (
                     <span className="text-[11px] text-tn-muted">دوره‌ی مسئولیت تأییدنشده</span>
                   )}
