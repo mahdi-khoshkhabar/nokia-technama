@@ -73,3 +73,9 @@ Verification: `npx tsc --noEmit` clean (root + app configs), oxlint 0 warnings/e
 - TechNama logo (public/logo.svg, components/brand/TechNamaLogo) is the fix docs' brand reconstruction — swap in the official vector when available.
 - Kallasvuo key-decisions and a few people openQuestions remain open by design (no verified sourced text).
 - Stage-4 guidance notes on per-scene will-change cleanup were only partially applied in the docs themselves (useReveal carries withWillChange; scenes rely on it) — noted, not a build issue.
+
+## v6 follow-up — pivot label legibility (2026-12-09 evening)
+
+- Live-site visual check of the v6 chart (data page): page loads, four solid state bands with no overlap, pivots in a separate row below, 1865 fully visible, 2013–16 one shared label, no yellow/blue cross. One remaining nit: the white pivot labels sit directly on the hatch stripes, so stripes cross the lettering (pivot 3 least legible).
+- Fix: solid dark chip (`bg-black/70`, rounded, `px-1`) behind each pivot label in `src/components/data/ThreePivotsInfographic.tsx`. Build passes; `dist/` and `dist-pages/` synced; committed on main as 366b64d and prepared on gh-pages as e0d876c.
+- NOT PUSHED: network egress to GitHub was blocked in the session that made the fix (`git push` / `ls-remote` fail with connection died). Push both branches from the main session: `git push origin main gh-pages`.
