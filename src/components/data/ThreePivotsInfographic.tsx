@@ -132,7 +132,7 @@ export function ThreePivotsInfographic() {
                 background: `repeating-linear-gradient(45deg, ${pivot.color} 0 5px, ${pivot.color}26 5px, ${pivot.color}26 10px)`,
               }}
             >
-              <span className="hidden truncate px-1 text-[10px] font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] md:block">
+              <span className="hidden truncate rounded-sm bg-black/70 px-1 text-[10px] font-bold text-white md:block">
                 {pivot.shortLabel}
               </span>
             </div>
