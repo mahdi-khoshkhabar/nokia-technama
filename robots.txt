@@ -1,0 +1,8 @@
+# public/robots.txt
+User-agent: *
+Allow: /
+
+# نتایج فیلترشده‌ی مقایسه ارزش ایندکس ندارند
+Disallow: /compare?
+
+Sitemap: https://nokia.technama.example/sitemap.xml
