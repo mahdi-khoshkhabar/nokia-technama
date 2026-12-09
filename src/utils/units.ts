@@ -19,13 +19,15 @@ export function formatValue(v: number, unit: MetricPoint['unit']): string {
   switch (unit) {
     case 'percent': return toFa(v.toFixed(v < 10 ? 1 : 0)) + '٪';
     case 'people':
-      return v >= 1000 ? toFa(Math.round(v / 1000)) + ' هزار' : toFa(v);
+      return v >= 1000 ? toFa(Math.round(v / 1000)) + ' هزار' : toFa(Math.round(v));
     case 'EUR_bn':
     case 'USD_bn': {
       const txt = v % 1 === 0 ? String(v) : v.toFixed(1);
       return toFa(txt);
     }
-    case 'EUR_m': return toFa(v);
+    /* در حین انیمیشن شمارش، v اعشاریِ خام است؛ بدون گرد کردن، رشته‌ی رقم‌های
+       طولانی رندر می‌شود و از کارت بیرون می‌زند — همیشه عدد صحیح نشان بده */
+    case 'EUR_m': return toFa(Math.round(v));
   }
 }
 
