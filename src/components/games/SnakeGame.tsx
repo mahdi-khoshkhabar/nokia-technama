@@ -22,7 +22,7 @@ interface State {
   best: number;
 }
 
-const START: Cell[] = [[6, 4], [5, 4], [4, 4]]; // در RTL جهت‌ها را در رندر برعکس نمی‌کنیم؛ شبکه مستقل است
+const START: Cell[] = [[6, 4], [5, 4], [4, 4]]; // مختصات بازی چپ‌مبناست؛ کانتینر رندر dir=ltr دارد تا با صفحه‌ی RTL برعکس نشود
 
 function randFood(snake: Cell[]): Cell {
   let c: Cell;
@@ -132,8 +132,10 @@ export function SnakeGame() {
         </div>
       </div>
 
-      {/* صفحه‌ی پیکسلی */}
+      {/* صفحه‌ی پیکسلی — dir=ltr ضروری است: در صفحه‌ی RTL، گرید CSS ستون‌ها را
+          راست‌به‌چپ می‌چیند و جهت‌های بازی روی صفحه برعکس دیده می‌شوند */}
       <div
+        dir="ltr"
         role="application"
         aria-label="بازی Snake. با کلیدهای جهت‌دار بازی کنید."
         className="mx-auto grid gap-[3px] rounded-lg p-3"
@@ -164,8 +166,8 @@ export function SnakeGame() {
         })}
       </div>
 
-      {/* کنترل لمسی */}
-      <div className="mx-auto mt-5 grid max-w-[200px] grid-cols-3 gap-2 md:hidden">
+      {/* کنترل لمسی — اینجا هم ltr تا دکمه‌ی چپ چپ و راست راست بنشیند */}
+      <div dir="ltr" className="mx-auto mt-5 grid max-w-[200px] grid-cols-3 gap-2 md:hidden">
         <span />
         <PadBtn label="بالا" onClick={() => dispatch({ t: 'turn', dir: 'up' })}>↑</PadBtn>
         <span />
