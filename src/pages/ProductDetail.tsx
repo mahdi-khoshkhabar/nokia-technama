@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { getProductById, getProducts } from '@/data/getters';
+import { assetUrl } from '@/lib/asset';
 import { eraById } from '@/data/eras';
 import { useEra } from '@/providers/EraProvider';
 import { ProductMotionScene } from '@/components/products/ProductMotionScene';
@@ -34,7 +35,7 @@ export default function ProductDetail() {
         title={p.model}
         description={`${p.model} (${p.year}): ${p.tagline} — ${p.significance.slice(0, 110)}`}
         path={`/products/${p.id}`}
-        image={p.image?.src}
+        image={assetUrl(p.image?.src)}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Product',

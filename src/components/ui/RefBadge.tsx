@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { getSources } from '@/data/getters';
 import { toFa } from '@/utils/digits';
 
@@ -8,9 +9,9 @@ export function RefBadge({ ids }: { ids: string[] }) {
   return (
     <sup className="text-tn-cyan" title={title}>
       {srcs.map((s, i) => (
-        <a key={s!.id} href={`/sources#${s!.id}`} className="px-0.5 hover:underline">
+        <Link key={s!.id} to={`/sources#${s!.id}`} className="px-0.5 hover:underline">
           [{toFa(i + 1)}]
-        </a>
+        </Link>
       ))}
     </sup>
   );

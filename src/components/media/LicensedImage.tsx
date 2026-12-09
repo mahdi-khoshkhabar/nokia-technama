@@ -1,4 +1,5 @@
 import type { LicensedImage as Img } from '@/data/types';
+import { assetUrl } from '@/lib/asset';
 
 export function LicensedImage({
   image, fallbackLabel, className = '',
@@ -23,7 +24,7 @@ export function LicensedImage({
   return (
     <figure className={className}>
       <img
-        src={image.src}
+        src={assetUrl(image.src)}
         alt={image.alt}
         loading="lazy"
         decoding="async"

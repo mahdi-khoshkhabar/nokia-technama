@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { routerBasename } from '@/lib/asset';
 import { MotionProvider } from '@/providers/MotionProvider';
 import { EraProvider } from '@/providers/EraProvider';
 import { Layout } from '@/components/shell/Layout';
@@ -23,7 +24,7 @@ export default function App() {
   return (
     <MotionProvider>
       <EraProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBasename}>
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />

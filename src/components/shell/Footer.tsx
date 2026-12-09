@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { TechNamaLogo } from '@/components/brand/TechNamaLogo';
 
 export function Footer() {
@@ -20,11 +21,11 @@ export function Footer() {
 
         <nav className="text-sm text-tn-muted">
           <h4 className="mb-3 font-bold text-tn-text">این روایت</h4>
-          <a href="/chapters" className="block py-1 hover:text-tn-text">فصل‌ها</a>
-          <a href="/products" className="block py-1 hover:text-tn-text">موزه محصولات</a>
-          <a href="/people" className="block py-1 hover:text-tn-text">آدم‌ها</a>
-          <a href="/sources" className="block py-1 hover:text-tn-text">منابع</a>
-          <a href="/about" className="block py-1 hover:text-tn-text">درباره پروژه</a>
+          <Link to="/chapters" className="block py-1 hover:text-tn-text">فصل‌ها</Link>
+          <Link to="/products" className="block py-1 hover:text-tn-text">موزه محصولات</Link>
+          <Link to="/people" className="block py-1 hover:text-tn-text">آدم‌ها</Link>
+          <Link to="/sources" className="block py-1 hover:text-tn-text">منابع</Link>
+          <Link to="/about" className="block py-1 hover:text-tn-text">درباره پروژه</Link>
         </nav>
 
         <div className="text-xs leading-relaxed text-tn-muted">

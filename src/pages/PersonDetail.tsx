@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { getPersonById, getPeople } from '@/data/getters';
+import { assetUrl } from '@/lib/asset';
 import { eraById } from '@/data/eras';
 import { useEra } from '@/providers/EraProvider';
 import { ConnectionGraph } from '@/components/people/ConnectionGraph';
@@ -31,7 +32,7 @@ export default function PersonDetail() {
         title={p.nameFa}
         description={`${p.nameFa} (${p.name}), ${p.roleFa}: ${p.summary.slice(0, 120)}`}
         path={`/people/${p.id}`}
-        image={p.portrait?.src}
+        image={assetUrl(p.portrait?.src)}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Person',
