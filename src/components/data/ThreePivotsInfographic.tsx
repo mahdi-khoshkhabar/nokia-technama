@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { useMotion } from '@/providers/MotionProvider';
@@ -95,13 +95,20 @@ const SPAN = T1 - T0;
 const toRight = (year: number) => ((T1 - year) / SPAN) * 100;
 const widthOf = (from: number, to: number) => ((to - from) / SPAN) * 100;
 
+/* مختصات SVG نوار (viewBox ‏۰ تا ۱۰۰۰) — هم‌ارز هندسه‌ی درصدی بالا */
+const X = (year: number) => ((year - T0) / SPAN) * 1000;
+const W = (from: number, to: number) => ((to - from) / SPAN) * 1000;
+const STRIP_H = 112;
+
 export function ThreePivotsInfographic() {
   const scope = useRef<HTMLDivElement>(null);
   const { reduced } = useMotion();
+  /* شناسه‌ی یکتا برای pattern/clipPath ها تا با SVGهای دیگر صفحه تداخل نکنند */
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
 
   useGSAP(() => {
-    const bands = scope.current!.querySelectorAll<HTMLElement>('[data-band]');
-    const pivots = scope.current!.querySelectorAll<HTMLElement>('[data-pivot-band]');
+    const bands = scope.current!.querySelectorAll<SVGGElement>('[data-band]');
+    const pivots = scope.current!.querySelectorAll<SVGGElement>('[data-pivot-band]');
     const labels = scope.current!.querySelectorAll<HTMLElement>('[data-label]');
     const callouts = scope.current!.querySelectorAll<HTMLElement>('[data-pivot-callout]');
 
@@ -160,51 +167,113 @@ export function ThreePivotsInfographic() {
         </span>
       </div>
 
-      <div
-        className="relative h-28 overflow-hidden rounded-xl bg-tn-ink/40"
-        aria-label="نوار زمانی کسب‌وکار اصلی نوکیا از ۱۸۶۵ تا امروز"
-      >
+      {/*
+        نوار زمانی به‌صورت یک SVG واحد:
+        - هر پیوت pattern یکتای خودش را دارد (patternUnits=userSpaceOnUse)
+        - لایه‌ی هاشور هر پیوت داخل clipPath همان باند بریده می‌شود،
+          پس هاشور هیچ‌وقت از باند خودش بیرون نمی‌زند؛ حتی باند باریک ۲۰۱۳–۱۶
+        - عنوان حالت‌ها لایه‌ی HTML جدا و روی هاشورهاست تا خطی رویشان نیفتد
+        بازه‌ی ۲۰۱۴ تا ۲۰۱۶ عمداً بدون حالت است (پس‌زمینه‌ی نوار دیده می‌شود)
+        و فقط هاشور پیوت ۳ رویش قرار می‌گیرد.
+      */}
+      <div className="relative overflow-hidden rounded-xl bg-tn-ink/40">
+        <svg
+          viewBox={`0 0 1000 ${STRIP_H}`}
+          preserveAspectRatio="none"
+          className="block h-28 w-full"
+          role="img"
+          aria-label="نوار زمانی کسب‌وکار اصلی نوکیا از ۱۸۶۵ تا امروز"
+        >
+          <defs>
+            <linearGradient id={`pivot-shade-${uid}`} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.20" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            {PIVOTS.map((pivot) => (
+              <pattern
+                key={pivot.id}
+                id={`hatch-${uid}-${pivot.id}`}
+                patternUnits="userSpaceOnUse"
+                width="9"
+                height="9"
+                patternTransform="rotate(45)"
+              >
+                <rect width="4" height="9" fill={pivot.color} />
+              </pattern>
+            ))}
+            {PIVOTS.map((pivot) => (
+              <clipPath key={pivot.id} id={`clip-${uid}-${pivot.id}`}>
+                <rect x={X(pivot.from)} y="0" width={W(pivot.from, pivot.to)} height={STRIP_H} />
+              </clipPath>
+            ))}
+          </defs>
+
+          {STATES.map((state) => {
+            const to = state.to === 'now' ? T1 : state.to;
+            return (
+              <g key={state.id} data-band>
+                <rect
+                  x={X(state.from)}
+                  y="0"
+                  width={W(state.from, to)}
+                  height={STRIP_H}
+                  fill={state.color}
+                  fillOpacity="0.9"
+                />
+                <rect
+                  x={X(state.from)}
+                  y="0"
+                  width={W(state.from, to)}
+                  height={STRIP_H}
+                  fill={`url(#pivot-shade-${uid})`}
+                />
+              </g>
+            );
+          })}
+
+          {PIVOTS.map((pivot) => (
+            <g key={pivot.id} data-pivot-band opacity="0.95">
+              <rect
+                x={X(pivot.from)}
+                y="0"
+                width={W(pivot.from, pivot.to)}
+                height={STRIP_H}
+                fill={pivot.color}
+                fillOpacity="0.16"
+              />
+              <g clipPath={`url(#clip-${uid}-${pivot.id})`}>
+                <rect
+                  x={X(pivot.from)}
+                  y="0"
+                  width={W(pivot.from, pivot.to)}
+                  height={STRIP_H}
+                  fill={`url(#hatch-${uid}-${pivot.id})`}
+                />
+              </g>
+              <rect
+                x={X(pivot.from)}
+                y="0"
+                width={W(pivot.from, pivot.to)}
+                height={STRIP_H}
+                fill="none"
+                stroke={pivot.color}
+                strokeOpacity="0.65"
+                strokeWidth="1.5"
+              />
+            </g>
+          ))}
+        </svg>
+
         {STATES.map((state) => {
           const to = state.to === 'now' ? T1 : state.to;
-          const right = toRight(to);
-          const width = widthOf(state.from, to);
-
           return (
             <div
               key={state.id}
-              data-band
-              className="absolute top-0 flex h-full items-center justify-center rounded-xl"
-              style={{
-                right: `${right}%`,
-                width: `${width}%`,
-                background: `linear-gradient(to left, ${state.color}ee, ${state.color}aa)`,
-              }}
+              className="pointer-events-none absolute top-0 flex h-full items-center justify-center overflow-hidden"
+              style={{ right: `${toRight(to)}%`, width: `${widthOf(state.from, to)}%` }}
             >
-              <div className="px-2 text-center">
-                <div className="text-xs font-black text-tn-ink">{state.title}</div>
-              </div>
+              <span className="truncate px-1 text-xs font-black text-tn-ink">{state.title}</span>
             </div>
-          );
-        })}
-
-        {PIVOTS.map((pivot) => {
-          const right = toRight(pivot.to);
-          const width = widthOf(pivot.from, pivot.to);
-
-          return (
-            <div
-              key={pivot.id}
-              data-pivot-band
-              className="absolute top-0 h-full opacity-90"
-              style={{
-                right: `${right}%`,
-                width: `${width}%`,
-                background: `repeating-linear-gradient(45deg, ${pivot.color} 0 4px, transparent 4px 8px)`,
-                boxShadow: `0 0 0 1px ${pivot.color}99 inset`,
-              }}
-              title={`${pivot.title}: ${toFa(pivot.from)} تا ${toFa(pivot.to)}`}
-              aria-label={`${pivot.title}، از ${toFa(pivot.from)} تا ${toFa(pivot.to)}`}
-            />
           );
         })}
       </div>

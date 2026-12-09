@@ -1,9 +1,5 @@
-import { useRef } from 'react';
-import { gsap } from '@/lib/gsap';
-import { useGSAP } from '@gsap/react';
+import type { CSSProperties } from 'react';
 import { useMotion } from '@/providers/MotionProvider';
-import { useScrollBudget } from '@/hooks/useScrollBudget';
-import { MorphShapes } from './MorphShapes';
 import { Button } from '@/components/ui/Button';
 
 const STAGES = [
@@ -15,114 +11,136 @@ const STAGES = [
   { id: 'network', year: '۲۰۲۵', label: 'شبکه',    desc: 'ستون فقرات ۵G جهان' },
 ] as const;
 
-export function HeroScene() {
-  const wrapper = useRef<HTMLDivElement>(null);
-  const { reduced } = useMotion();
-  const budget = useScrollBudget();
+type StageId = (typeof STAGES)[number]['id'];
 
-  useGSAP(() => {
-    const root = wrapper.current!;
-    const shape    = root.querySelector<SVGPathElement>('#hero-shape');
-    const yearEl   = root.querySelector<HTMLElement>('.hero-year');
-    const labelEl  = root.querySelector<HTMLElement>('.hero-label');
-    const descEl   = root.querySelector<HTMLElement>('.hero-desc');
-
-    if (reduced) {
-      // حالت کم‌حرکت: مستقیم به آخرین مرحله
-      gsap.set(shape, { morphSVG: '#shape-network' });
-      if (yearEl)  yearEl.textContent  = STAGES[5].year;
-      if (labelEl) labelEl.textContent = STAGES[5].label;
-      if (descEl)  descEl.textContent  = STAGES[5].desc;
-      return;
-    }
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: root,
-        start: 'top top',
-        end: budget.heroEnd,
-        scrub: 0.8,
-        pin: true,
-        anticipatePin: 1,
-      },
-    });
-
-    // هر مرحله یک بخش از تایم‌لاین است
-    STAGES.forEach((stage, i) => {
-      if (i === 0) {
-        // مرحله اول بدون morph، فقط ورود
-        tl.from(shape, { opacity: 0, scale: 0.6, duration: 0.5 }, 0);
-        return;
-      }
-
-      // morph شکل
-      tl.to(shape, {
-        morphSVG: `#shape-${stage.id}`,
-        fill: `var(--era-accent)`,
-        duration: 1,
-        ease: 'power2.inOut',
-      });
-
-      // متن با fade
-      tl.to([yearEl, labelEl, descEl], {
-        opacity: 0,
-        y: -12,
-        duration: 0.3,
-        ease: 'power2.in',
-        onComplete: () => {
-          if (yearEl)  yearEl.textContent  = stage.year;
-          if (labelEl) labelEl.textContent = stage.label;
-          if (descEl)  descEl.textContent  = stage.desc;
-        },
-      }, '<0.3');
-
-      tl.to([yearEl, labelEl, descEl], {
-        opacity: 1,
-        y: 0,
-        duration: 0.4,
-        ease: 'power2.out',
-      });
-
-      // مکث کوتاه بین مراحل
-      tl.to({}, { duration: 0.4 });
-    });
-  }, { scope: wrapper, dependencies: [reduced, budget.heroEnd] });
+/**
+ * آیکن‌های مینیمال هر مرحله — فقط خط (stroke) با هندسه‌ی ساده،
+ * بدون fill و بدون ساب‌پث‌های تو در تو؛ جایگزین شکل‌های morph قبلی.
+ */
+function StageIcon({ id }: { id: StageId }) {
+  const common = {
+    fill: 'none',
+    stroke: 'var(--era-accent)',
+    strokeWidth: 5,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
 
   return (
-    <div ref={wrapper} className="relative h-screen overflow-hidden">
-      <MorphShapes />
+    <svg
+      viewBox="0 0 120 120"
+      aria-hidden
+      className="w-48 md:w-64 drop-shadow-[0_0_40px_var(--era-accent)]"
+      style={{ filter: 'drop-shadow(0 0 32px var(--era-accent))' }}
+    >
+      {id === 'paper' && (
+        <g {...common}>
+          {/* برگه با گوشه‌ی تاخورده */}
+          <path d="M38 20 H73 L84 31 V100 H38 Z" />
+          <path d="M73 20 V31 H84" />
+        </g>
+      )}
+      {id === 'rubber' && (
+        <g {...common}>
+          {/* تایر: دو دایره‌ی هم‌مرکز */}
+          <circle cx="60" cy="60" r="34" />
+          <circle cx="60" cy="60" r="17" />
+        </g>
+      )}
+      {id === 'cable' && (
+        <g {...common}>
+          {/* مقطع کابل: سه دایره‌ی هم‌مرکز */}
+          <circle cx="60" cy="60" r="34" />
+          <circle cx="60" cy="60" r="21" />
+          <circle cx="60" cy="60" r="8" />
+        </g>
+      )}
+      {id === 'signal' && (
+        <g {...common}>
+          {/* موج رادیویی: یک نقطه و سه کمان */}
+          <circle cx="40" cy="80" r="4.5" fill="var(--era-accent)" stroke="none" />
+          <path d="M40 62 A18 18 0 0 1 58 80" />
+          <path d="M40 48 A32 32 0 0 1 72 80" />
+          <path d="M40 34 A46 46 0 0 1 86 80" />
+        </g>
+      )}
+      {id === 'phone' && (
+        <g {...common}>
+          {/* گوشی کلاسیک: بدنه، بلندگو، صفحه و کلید ناوبری */}
+          <rect x="42" y="18" width="36" height="84" rx="9" />
+          <path d="M54 30 H66" />
+          <rect x="50" y="40" width="20" height="28" rx="3" />
+          <circle cx="60" cy="86" r="5" />
+        </g>
+      )}
+      {id === 'network' && (
+        <g {...common}>
+          {/* گره شبکه: شش‌ضلعی و گره مرکزی */}
+          <path d="M60 55 V24 M64.3 62.5 L91 78 M55.7 62.5 L29 78" />
+          <path d="M60 24 L91 42 V78 L60 96 L29 78 V42 Z" />
+          <circle cx="60" cy="60" r="5" fill="var(--era-base)" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
-      {/* پس‌زمینه گرید نقطه‌ای — از CSS body */}
-      <div className="absolute inset-0 opacity-40"
-           style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 50%, var(--era-accent) 0%, transparent 70%)' }} />
-
-      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-6 text-center">
-        {/* SVG متحرک */}
-        <svg
-          viewBox="0 0 320 320"
-          aria-hidden
-          className="w-48 md:w-64 drop-shadow-[0_0_40px_var(--era-accent)]"
-          style={{ filter: 'drop-shadow(0 0 32px var(--era-accent))' }}
+function StageBlock({ stage }: { stage: (typeof STAGES)[number] }) {
+  return (
+    <div className="flex flex-col items-center">
+      <StageIcon id={stage.id} />
+      <div>
+        <div
+          className="latin hero-year text-7xl font-black opacity-20 leading-none"
+          style={{ color: 'var(--era-accent)' }}
         >
-          <path
-            id="hero-shape"
-            d="M80,20 L220,20 L240,40 L240,280 L80,280 Z M220,20 L220,40 L240,40 Z"
-            fill="var(--era-accent)"
-            fillOpacity="0.9"
-          />
-        </svg>
-
-        {/* متن مرحله */}
-        <div>
-          <div className="latin hero-year text-7xl font-black opacity-20 leading-none"
-               style={{ color: 'var(--era-accent)' }}>
-            {STAGES[0].year}
-          </div>
-          <div className="hero-label mt-2 text-5xl font-extrabold">{STAGES[0].label}</div>
-          <div className="hero-desc mt-2 text-lg text-tn-muted">{STAGES[0].desc}</div>
+          {stage.year}
         </div>
+        <div className="hero-label mt-2 text-5xl font-extrabold">{stage.label}</div>
+        <div className="hero-desc mt-2 text-lg text-tn-muted">{stage.desc}</div>
+      </div>
+    </div>
+  );
+}
 
-        {/* عنوان اصلی و CTA فقط قبل از شروع اسکرول */}
+export function HeroScene() {
+  const { reduced } = useMotion();
+  const finalStage = STAGES[STAGES.length - 1];
+
+  return (
+    <div className="relative flex min-h-screen flex-col overflow-hidden">
+      {/* پس‌زمینه گرید نقطه‌ای — از CSS body */}
+      <div
+        className="absolute inset-0 opacity-40"
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 50%, var(--era-accent) 0%, transparent 70%)' }}
+      />
+
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-5 py-16 text-center">
+        {reduced ? (
+          /* حالت کم‌حرکت: مستقیم آخرین مرحله، بدون هیچ انیمیشنی */
+          <StageBlock stage={finalStage} />
+        ) : (
+          /*
+            چرخه‌ی مرحله‌ها با CSS خالص: هر شش مرحله روی هم چیده شده‌اند و
+            با animation-delay ثابت (i × 3s) به ترتیب پخش می‌شوند.
+            چون تایمینگ کاملاً در CSS است و به JS/هیدریشن وابسته نیست،
+            ترتیب در هر لود تازه دقیقاً یکسان است.
+          */
+          <div className="grid justify-items-center">
+            {STAGES.map((stage, i) => (
+              <div
+                key={stage.id}
+                className="hero-stage col-start-1 row-start-1"
+                style={{ '--hero-i': i } as CSSProperties}
+                data-final={i === STAGES.length - 1}
+              >
+                <StageBlock stage={stage} />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* عنوان اصلی و CTA */}
         <div className="mt-4">
           <h1 className="text-3xl font-black md:text-5xl">نوکیا: از کاغذ تا شبکه</h1>
           <p className="mt-3 text-tn-muted max-w-md mx-auto">

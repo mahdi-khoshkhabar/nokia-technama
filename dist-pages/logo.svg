@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  نشان رسمی TechNama — بازترسیم برداری از روی تصویر پروفایل چنل
+  (teknama-profile-800x800.png): مثلث Play فیروزه‌ای #22D3EE در مرکز
+  حلقه‌ی ضخیم سبزآبی تیره #0F3E55 و حلقه‌ی بیرونی باریک فیروزه‌ای.
+  پس‌زمینه شفاف است؛ خودِ نشان بدون کادر.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 72 72"
+     width="72" height="72"
+     role="img"
+     aria-label="تک‌نما — TechNama">
+  <circle cx="36" cy="36" r="28" fill="none" stroke="#0F3E55" stroke-width="6.3" />
+  <circle cx="36" cy="36" r="34.1" fill="none" stroke="#22D3EE" stroke-width="1.8" />
+  <path d="M23 22 L49.5 36 L23 50 Z" fill="#22D3EE" />
+</svg>

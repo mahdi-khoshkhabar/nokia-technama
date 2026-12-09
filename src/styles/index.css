@@ -91,6 +91,36 @@ body {
 
 @keyframes snakeBlink { to { opacity: 0.25; } }
 
+/*
+  هیرو: چرخه‌ی شش مرحله با CSS خالص.
+  چرخه‌ی کامل ۱۸ ثانیه است؛ هر مرحله ۳ ثانیه سهم دارد و با
+  animation-delay ثابت (i × 3s) نوبتش می‌رسد. چون هیچ JSای در
+  تایمینگ دخیل نیست، ترتیب پخش در هر لود تازه دقیقاً یکسان است.
+  پنجره‌ی هر مرحله: ورود ۰–۴٪، ماندن تا ۱۵٪، خروج تا ۱۸٫۵٪
+  (خروج با ورود مرحله‌ی بعد هم‌پوشانی دارد و کراس‌فید می‌سازد).
+*/
+@keyframes heroStage {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  4% { opacity: 1; transform: translateY(0) scale(1); }
+  15% { opacity: 1; transform: translateY(0) scale(1); }
+  18.5% { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  100% { opacity: 0; transform: translateY(-12px) scale(0.98); }
+}
+
+.hero-stage {
+  opacity: 0;
+  animation: heroStage 18s linear infinite;
+  animation-delay: calc(var(--hero-i, 0) * 3s);
+  animation-fill-mode: backwards;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* پیش از هیدریشن هم فقط مرحله‌ی نهایی دیده شود */
+  .hero-stage { animation: none !important; opacity: 0; }
+  .hero-stage[data-final="true"] { opacity: 1; }
+}
+
 /* روی بخش‌های پایین هر صفحه، نه روی بخش اول */
 .defer-render {
   content-visibility: auto;

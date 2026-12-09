@@ -7,9 +7,12 @@ interface Props {
 }
 
 /**
- * لوگوی TechNama.
- * نسخه فعلی بر اساس توصیف برند مرحله ۱ بازسازی شده است.
- * وقتی فایل برداری رسمی رسید، این کامپوننت را جایگزین کنید.
+ * لوگوی رسمی TechNama — همان نشانی که در تصویر پروفایل چنل یوتیوب
+ * (teknama-profile-800x800.png) استفاده شده و اینجا به‌صورت برداری
+ * بازترسیم شده است:
+ * مثلث Play فیروزه‌ای (#22D3EE) در مرکز دو حلقه‌ی هم‌مرکز —
+ * حلقه‌ی ضخیم سبزآبی تیره (#0F3E55) و حلقه‌ی بیرونی باریک فیروزه‌ای.
+ * تناسبات حلقه‌ها و مثلث از روی فایل رسمی اندازه‌گیری شده‌اند.
  */
 export function TechNamaLogo({ size = 48, iconOnly = false, wordmarkColor = '#F5F7FB' }: Props) {
   const height = size;
@@ -23,21 +26,14 @@ export function TechNamaLogo({ size = 48, iconOnly = false, wordmarkColor = '#F5
       height={height}
       role="img"
       aria-label="تک‌نما — TechNama"
-      data-reconstructed="true"
       className="inline-block"
     >
-      <defs>
-        <linearGradient id="tn-play-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#22C7EE" />
-          <stop offset="1" stopColor="#1AA8CC" />
-        </linearGradient>
-      </defs>
-
-      <g transform="translate(36, 36)">
-        <circle cx="0" cy="0" r="28" fill="url(#tn-play-grad)" />
-        <circle cx="0" cy="0" r="28" fill="none" stroke="#FBBF24" strokeWidth="1.5" opacity="0.9" />
-        <path d="M -8,-12 L 14,0 L -8,12 Z" fill="#0B1229" />
-      </g>
+      {/* نشان رسمی: حلقه‌ی ضخیم سبزآبی تیره */}
+      <circle cx="36" cy="36" r="28" fill="none" stroke="#0F3E55" strokeWidth="6.3" />
+      {/* حلقه‌ی بیرونی باریک فیروزه‌ای */}
+      <circle cx="36" cy="36" r="34.1" fill="none" stroke="#22D3EE" strokeWidth="1.8" />
+      {/* مثلث Play */}
+      <path d="M23 22 L49.5 36 L23 50 Z" fill="#22D3EE" />
 
       {!iconOnly && (
         <>
